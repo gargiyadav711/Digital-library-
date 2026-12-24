@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const eventRoutes = require("./routes/eventRoutes");
 require("dotenv").config();
 const app = express();
 
@@ -22,6 +23,7 @@ mongoose.connect(process.env.MONGO_URI)
 app.get("/", (req, res) => {
     res.send("Event Seat Booking Backend is running!");
 });
+app.use("/api/events", eventRoutes);
 
 const PORT = process.env.PORT || 5000;
 
